@@ -307,7 +307,6 @@ const id = {
     explore: "Jelajahi",
     contact: "Kontak",
     rights: "Hak cipta dilindungi.",
-    disclaimer: "Konten disusun dari kanal resmi sekolah dan data Kemendikdasmen.",
   },
 };
 

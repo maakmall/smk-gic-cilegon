@@ -80,7 +80,6 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
           <p>
             © {year} {site.name}. {t.footer.rights}
           </p>
-          <p>{t.footer.disclaimer}</p>
         </div>
       </div>
     </footer>

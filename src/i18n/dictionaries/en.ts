@@ -309,7 +309,6 @@ const en: Dictionary = {
     explore: "Explore",
     contact: "Contact",
     rights: "All rights reserved.",
-    disclaimer: "Content compiled from the school's official channels and Ministry of Education data.",
   },
 };
 
