@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbSchema } from "@/lib/schema";
 import { FlaskConical, Code2, Check, Briefcase, Info } from "lucide-react";
 import { getDictionary, hasLocale, href } from "@/i18n/config";
 import { Container, PageHero, ButtonLink } from "@/components/ui";
@@ -7,9 +10,7 @@ import { ProgramTabs } from "@/components/program-tabs";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/programs">): Promise<Metadata> {
   const { lang } = await params;
-  if (!hasLocale(lang)) return {};
-  const t = getDictionary(lang);
-  return { title: t.nav.programs, description: t.programs.lead, alternates: { canonical: `/${lang}/programs/` } };
+  return hasLocale(lang) ? pageMetadata(lang, "programs") : {};
 }
 
 export default async function ProgramsPage({ params }: PageProps<"/[lang]/programs">) {
@@ -24,6 +25,7 @@ export default async function ProgramsPage({ params }: PageProps<"/[lang]/progra
 
   return (
     <>
+      <JsonLd data={breadcrumbSchema(lang, "programs")} />
       <PageHero eyebrow={pr.eyebrow} title={pr.title} lead={pr.lead} />
       <section className="py-16 sm:py-24">
         <Container>

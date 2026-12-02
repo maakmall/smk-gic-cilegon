@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbSchema } from "@/lib/schema";
 import { CheckCircle2, Quote } from "lucide-react";
 import { getDictionary, hasLocale, href } from "@/i18n/config";
 import { site } from "@/content/site";
@@ -8,9 +11,7 @@ import { Container, PageHero, SectionHeading, ButtonLink } from "@/components/ui
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
   const { lang } = await params;
-  if (!hasLocale(lang)) return {};
-  const t = getDictionary(lang);
-  return { title: t.nav.about, description: t.about.lead, alternates: { canonical: `/${lang}/about/` } };
+  return hasLocale(lang) ? pageMetadata(lang, "about") : {};
 }
 
 export default async function AboutPage({ params }: PageProps<"/[lang]/about">) {
@@ -21,6 +22,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
 
   return (
     <>
+      <JsonLd data={breadcrumbSchema(lang, "about")} />
       <PageHero eyebrow={a.eyebrow} title={a.title} lead={a.lead} />
 
       <section className="py-20 sm:py-24">

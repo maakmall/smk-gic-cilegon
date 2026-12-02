@@ -6,6 +6,33 @@ const en: Dictionary = {
     description:
       "Official website of SMK Al-Khairiyah Global Insan Cendekia (SMK GIC), a vocational high school in Cilegon, Banten. Programs in Industrial Chemistry and Software Engineering.",
   },
+  seo: {
+    keywords: ["SMK GIC", "SMK GIC Cilegon", "SMK AGIC", "Al-Khairiyah Global Insan Cendekia", "vocational high school Cilegon", "vocational school Banten", "Industrial Chemistry school Cilegon", "Software Engineering vocational school", "Cilegon school admissions"],
+    home: {
+      title: "SMK GIC Cilegon – Al-Khairiyah Global Insan Cendekia Vocational School",
+      description: "SMK Al-Khairiyah Global Insan Cendekia (SMK GIC) is a private vocational high school in Cilegon, Banten, offering Industrial Chemistry and Software Engineering. Admissions, profile and news.",
+    },
+    about: {
+      title: "About the School",
+      description: "About SMK Al-Khairiyah Global Insan Cendekia (SMK GIC) Cilegon: a private vocational school in Citangkil, NPSN 70054693, built on character, discipline, competence and a global outlook.",
+    },
+    programs: {
+      title: "Industrial Chemistry & Software Engineering Programs",
+      description: "Programs at SMK GIC Cilegon: Industrial Chemistry (TKI) and Software Engineering (RPL). What students learn and graduate career paths.",
+    },
+    admissions: {
+      title: "Admissions – New Student Registration",
+      description: "SMK GIC Cilegon admissions: how to apply, required documents, Full Scholarship program, schedule and WhatsApp contacts for the admissions team.",
+    },
+    news: {
+      title: "School News & Activities",
+      description: "Latest SMK GIC Cilegon activities: partnership with BNN Cilegon, religious and national commemorations, new school year and photo gallery.",
+    },
+    contact: {
+      title: "Contact & Location",
+      description: "Address, map, WhatsApp numbers and social media of SMK GIC Cilegon at Jl. Sunan Kudus, Samangraya, Citangkil, Cilegon, Banten, Indonesia.",
+    },
+  },
   nav: {
     home: "Home",
     about: "About",

@@ -1,6 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbSchema } from "@/lib/schema";
 import {
   GraduationCap,
   Factory,
@@ -21,6 +25,11 @@ import { WhatsappIcon } from "@/components/brand-icons";
 
 const whyIcons = [GraduationCap, Factory, HeartHandshake, ShieldCheck];
 
+export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  return hasLocale(lang) ? pageMetadata(lang, "home") : {};
+}
+
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
@@ -29,6 +38,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
+      <JsonLd data={breadcrumbSchema(lang, "home")} />
       {/* HERO */}
       <section className="relative overflow-hidden bg-navy-900 text-white">
         <div className="bg-grid absolute inset-0" aria-hidden />
@@ -130,11 +140,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             <div className="bg-dots absolute -left-6 -top-6 h-40 w-40 rounded-3xl" aria-hidden />
             <div className="relative grid grid-cols-5 gap-4">
               <div className="col-span-3 overflow-hidden rounded-3xl shadow-xl">
-                <Image src="/images/poster-hut-ri-80.webp" alt="" width={819} height={1024} className="h-full w-full object-cover" sizes="(min-width: 1024px) 30vw, 60vw" />
+                <Image src="/images/poster-hut-ri-80.webp" alt={t.news.items[2].title} width={819} height={1024} className="h-full w-full object-cover" sizes="(min-width: 1024px) 30vw, 60vw" />
               </div>
               <div className="col-span-2 flex flex-col gap-4">
                 <div className="overflow-hidden rounded-3xl shadow-xl">
-                  <Image src="/images/mou-bnn.webp" alt="" width={361} height={640} className="aspect-[3/4] h-full w-full object-cover object-top" sizes="20vw" />
+                  <Image src="/images/mou-bnn.webp" alt={t.news.items[0].title} width={361} height={640} className="aspect-[3/4] h-full w-full object-cover object-top" sizes="20vw" />
                 </div>
                 <div className="flex flex-1 flex-col justify-center rounded-3xl bg-gold-400 p-5 text-navy-950">
                   <p className="text-3xl font-extrabold">2</p>

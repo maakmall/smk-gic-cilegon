@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbSchema, newsSchema } from "@/lib/schema";
 import { getDictionary, hasLocale } from "@/i18n/config";
 import { Container, PageHero, SectionHeading } from "@/components/ui";
 import { NewsCard } from "@/components/news-card";
@@ -7,9 +10,7 @@ import { Gallery } from "@/components/gallery";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/news">): Promise<Metadata> {
   const { lang } = await params;
-  if (!hasLocale(lang)) return {};
-  const t = getDictionary(lang);
-  return { title: t.nav.news, description: t.news.lead, alternates: { canonical: `/${lang}/news/` } };
+  return hasLocale(lang) ? pageMetadata(lang, "news") : {};
 }
 
 export default async function NewsPage({ params }: PageProps<"/[lang]/news">) {
@@ -33,6 +34,8 @@ export default async function NewsPage({ params }: PageProps<"/[lang]/news">) {
 
   return (
     <>
+      <JsonLd data={breadcrumbSchema(lang, "news")} />
+      <JsonLd data={newsSchema(lang)} />
       <PageHero eyebrow={n.eyebrow} title={n.title} lead={n.lead} />
       <section className="py-16 sm:py-24">
         <Container>

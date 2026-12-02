@@ -6,6 +6,10 @@ import { getDictionary, hasLocale, locales } from "@/i18n/config";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Reveal } from "@/components/reveal";
+import { JsonLd } from "@/components/json-ld";
+import { SITE_URL } from "@/lib/seo";
+import { schoolSchema } from "@/lib/schema";
+import { site } from "@/content/site";
 
 export const dynamicParams = false;
 
@@ -18,21 +22,29 @@ export async function generateMetadata({
 }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  const t = getDictionary(lang);
   return {
-    metadataBase: new URL(process.env.SITE_URL ?? "https://smk-gic-cilegon.vercel.app"),
-    title: { default: t.meta.title, template: `%s | SMK GIC Cilegon` },
-    description: t.meta.description,
-    alternates: {
-      canonical: `/${lang}/`,
-      languages: { id: "/id/", en: "/en/" },
+    metadataBase: new URL(SITE_URL),
+    title: { default: getDictionary(lang).seo.home.title, template: `%s | SMK GIC Cilegon` },
+    applicationName: "SMK GIC Cilegon",
+    authors: [{ name: site.name, url: SITE_URL }],
+    creator: site.name,
+    publisher: site.name,
+    category: "education",
+    formatDetection: { telephone: true, address: true },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
     },
-    openGraph: {
-      type: "website",
-      siteName: "SMK GIC Cilegon",
-      locale: lang === "id" ? "id_ID" : "en_US",
-      images: [{ url: "/images/siswa-bersama.webp" }],
+    // Paste the codes from Google Search Console / Bing Webmaster Tools into
+    // these Vercel environment variables to verify ownership.
+    verification: {
+      google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+      other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+        ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+        : undefined,
     },
+    other: { "geo.region": "ID-BT", "geo.placename": "Cilegon", "geo.position": `${site.geo.lat};${site.geo.lng}`, ICBM: `${site.geo.lat}, ${site.geo.lng}` },
   };
 }
 
@@ -65,6 +77,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
         </main>
         <Footer lang={lang} t={t} />
         <Reveal />
+        <JsonLd data={schoolSchema(lang)} />
       </body>
     </html>
   );

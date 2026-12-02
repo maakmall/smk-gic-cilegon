@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { BellRing, Award, FileText, Plus, Phone, CalendarRange } from "lucide-react";
 import { getDictionary, hasLocale } from "@/i18n/config";
 import { site } from "@/content/site";
@@ -9,9 +12,7 @@ import { WhatsappIcon } from "@/components/brand-icons";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/admissions">): Promise<Metadata> {
   const { lang } = await params;
-  if (!hasLocale(lang)) return {};
-  const t = getDictionary(lang);
-  return { title: t.nav.admissions, description: t.admissions.lead, alternates: { canonical: `/${lang}/admissions/` } };
+  return hasLocale(lang) ? pageMetadata(lang, "admissions") : {};
 }
 
 export default async function AdmissionsPage({ params }: PageProps<"/[lang]/admissions">) {
@@ -22,6 +23,8 @@ export default async function AdmissionsPage({ params }: PageProps<"/[lang]/admi
 
   return (
     <>
+      <JsonLd data={breadcrumbSchema(lang, "admissions")} />
+      <JsonLd data={faqSchema(lang)} />
       <PageHero eyebrow={a.eyebrow} title={a.title} lead={a.lead} />
 
       <section className="py-16 sm:py-20">

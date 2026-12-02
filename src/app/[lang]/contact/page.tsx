@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbSchema } from "@/lib/schema";
 import { MapPin, Clock, Phone, ExternalLink } from "lucide-react";
 import { getDictionary, hasLocale } from "@/i18n/config";
 import { site } from "@/content/site";
@@ -9,9 +12,7 @@ import { socialIcon } from "@/components/brand-icons";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">): Promise<Metadata> {
   const { lang } = await params;
-  if (!hasLocale(lang)) return {};
-  const t = getDictionary(lang);
-  return { title: t.nav.contact, description: t.contact.lead, alternates: { canonical: `/${lang}/contact/` } };
+  return hasLocale(lang) ? pageMetadata(lang, "contact") : {};
 }
 
 export default async function ContactPage({ params }: PageProps<"/[lang]/contact">) {
@@ -22,6 +23,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
 
   return (
     <>
+      <JsonLd data={breadcrumbSchema(lang, "contact")} />
       <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} />
       <section className="py-16 sm:py-24">
         <Container className="grid gap-10 lg:grid-cols-12">

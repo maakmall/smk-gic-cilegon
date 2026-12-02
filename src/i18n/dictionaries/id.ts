@@ -4,6 +4,33 @@ const id = {
     description:
       "Website resmi SMK Al-Khairiyah Global Insan Cendekia (SMK GIC) Cilegon, Banten. Jurusan Teknik Kimia Industri dan Rekayasa Perangkat Lunak.",
   },
+  seo: {
+    keywords: ["SMK GIC", "SMK GIC Cilegon", "SMK AGIC", "SMK Al-Khairiyah Global Insan Cendekia", "SMK Global Insan Cendekia", "SMK Cilegon", "SMK swasta Cilegon", "SMK Citangkil", "Teknik Kimia Industri Cilegon", "RPL Cilegon", "PPDB SMK Cilegon", "sekolah kejuruan Banten"],
+    home: {
+      title: "SMK GIC Cilegon – SMK Al-Khairiyah Global Insan Cendekia",
+      description: "SMK Al-Khairiyah Global Insan Cendekia (SMK GIC) Cilegon, Banten: SMK swasta dengan jurusan Teknik Kimia Industri dan Rekayasa Perangkat Lunak. Info PPDB, profil, dan kegiatan sekolah.",
+    },
+    about: {
+      title: "Profil Sekolah",
+      description: "Profil SMK Al-Khairiyah Global Insan Cendekia (SMK GIC) Cilegon: SMK swasta di Kec. Citangkil, NPSN 70054693, dengan nilai berakhlak, disiplin, kompeten, dan berwawasan global.",
+    },
+    programs: {
+      title: "Jurusan Teknik Kimia Industri & RPL",
+      description: "Jurusan di SMK GIC Cilegon: Teknik Kimia Industri (TKI) dan Rekayasa Perangkat Lunak (RPL). Materi yang dipelajari dan prospek karier lulusan.",
+    },
+    admissions: {
+      title: "PPDB – Pendaftaran Siswa Baru",
+      description: "Informasi PPDB SMK GIC Cilegon: alur pendaftaran, dokumen, program Full Beasiswa, jadwal, dan kontak WhatsApp panitia penerimaan siswa baru.",
+    },
+    news: {
+      title: "Kegiatan & Berita Sekolah",
+      description: "Kegiatan terbaru SMK GIC Cilegon: kerja sama dengan BNN Kota Cilegon, peringatan hari besar, tahun ajaran baru, dan galeri foto sekolah.",
+    },
+    contact: {
+      title: "Kontak & Lokasi",
+      description: "Alamat, peta lokasi, nomor WhatsApp, dan media sosial SMK GIC Cilegon di Jl. Sunan Kudus, Kel. Samangraya, Kec. Citangkil, Kota Cilegon, Banten.",
+    },
+  },
   nav: {
     home: "Beranda",
     about: "Profil",
