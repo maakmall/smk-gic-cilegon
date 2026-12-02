@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 
+// Fully static site: every page is pre-rendered at build time into /out.
+// Cache Components / Partial Prefetching are not supported with static export.
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
+  trailingSlash: true,
+  images: { unoptimized: true },
   turbopack: {
     rules: {
       "*.css": {
